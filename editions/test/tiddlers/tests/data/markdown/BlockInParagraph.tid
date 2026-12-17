@@ -1,0 +1,44 @@
+title: Markdown/BlockInParagraph
+description: block transclusions and macro calls are not wrapped in a paragraph
+type: text/vnd.tiddlywiki-multiple
+tags: [[$:/tags/wiki-test-spec]]
+
+title: Output
+type: text/markdown
+
+{{Target}}
+
+<<makedatauri 'hi' 'test/plain'>>
+
+> {{Target}}
+> quoted
+
+- {{Target}}
+
+  loose item
++
+title: ExpectedResult
+
+<div class="markdown">
+<div><p>one</p></div>
+<p><a class="tc-tiddlylink-external" href="data:test/plain,hi" rel="noopener noreferrer" target="_blank">data:test/plain,hi</a></p>
+<blockquote>
+<div><p>one</p></div><p>quoted
+</p>
+</blockquote>
+<ul>
+<li>
+<div><p>one</p></div>
+<p>loose item
+</p>
+</li>
+</ul>
+</div>
++
+title: Target
+
+<div>
+
+one
+
+</div>
