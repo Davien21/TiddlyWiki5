@@ -198,6 +198,19 @@ function processWikiTree(tree,hasWikiLinkRule) {
 		return node.type === "element" && node.tag === "p" && (!node.attributes || Object.keys(node.attributes).length === 0);
 	};
 
+	// the WikiText block parser has already wrapped any inline runs in their own <p>
+	var liftBlocks = function(nodes) {
+		var result = [];
+		$tw.utils.each(nodes,function(node) {
+			if(mergeable(node) && node.isBlock) {
+				result.push.apply(result,node.children);
+			} else {
+				result.push(node);
+			}
+		});
+		return result;
+	};
+
 	while(stack.length) {
 		var node = stack.pop();
 		if(node.type === "element" && node.tag === "p") {
@@ -210,6 +223,7 @@ function processWikiTree(tree,hasWikiLinkRule) {
 			continue;
 		}
 		if(node.children && node.children.length > 0) {
+			node.children = liftBlocks(node.children);
 			stack.push.apply(stack,node.children);
 		}
 	}
